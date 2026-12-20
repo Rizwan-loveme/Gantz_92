@@ -3,6 +3,22 @@ name: Render Manga Animation
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "What to render"
+        type: choice
+        default: both
+        options:
+          - both      # full video + one mp4 per scene
+          - full      # one video with all 48 scenes
+          - scenes    # one mp4 per scene
+      ratio:
+        description: "Video aspect ratio"
+        type: choice
+        default: both
+        options:
+          - both      # 16:9 and 9:16
+          - "16:9"
+          - "9:16"
       title:
         description: "Title (shown on every scene)"
         type: string
@@ -11,10 +27,6 @@ on:
         description: "Chapter (leave empty to hide)"
         type: string
         default: ""
-  push:
-    branches: [main, master]
-    paths-ignore:
-      - "README.md"
 
 permissions:
   contents: write   # needed to create the GitHub Release
@@ -60,17 +72,17 @@ jobs:
       - name: Install headless Chrome
         run: npx remotion browser ensure
 
-      - name: Render (full + every scene, both 16:9 and 9:16)
+      - name: Render
         env:
           TITLE: ${{ github.event.inputs.title || 'Gantz' }}
           CHAPTER: ${{ github.event.inputs.chapter || '' }}
-          RATIO: both
-        run: node render.mjs both
+          RATIO: ${{ github.event.inputs.ratio || 'both' }}
+        run: node render.mjs "${{ github.event.inputs.mode || 'both' }}"
 
       - name: Upload videos to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: render-${{ github.run_number }}
           name: "${{ github.event.inputs.title || 'Gantz' }} ${{ github.event.inputs.chapter }} (render #${{ github.run_number }})"
-          body: "Full video + every scene, in 16:9 and 9:16."
+          body: "Mode: ${{ github.event.inputs.mode || 'both' }} · Ratio: ${{ github.event.inputs.ratio || 'both' }}"
           files: out/*.mp4
