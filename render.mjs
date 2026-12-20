@@ -2,9 +2,12 @@
 // Options via env (or --title= --chapter= --ratio=):
 //   TITLE (default "Gantz"), CHAPTER (default ""),
 //   RATIO ("16:9" | "9:16" | "both", default "both" -> renders every video in both ratios)
+// If RELEASE_TAG is set, every finished video is uploaded to that GitHub Release
+// right away (via `gh`), before the next one starts.
 // Output files carry the ratio: manga_full_16x9.mp4, scene_p01s01_9x16.mp4 ...
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -23,6 +26,23 @@ fs.mkdirSync(outDir, {recursive: true});
 
 console.log('Bundling...');
 const serveUrl = await bundle({entryPoint: path.resolve('index.ts')});
+
+const uploadNow = (file) => {
+  const tag = process.env.RELEASE_TAG;
+  if (!tag) return;
+  const full = path.join(outDir, file);
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      execFileSync('gh', ['release', 'upload', tag, full, '--clobber'], {stdio: 'inherit'});
+      console.log(`  uploaded to release ${tag}: ${file}`);
+      fs.rmSync(full, {force: true}); // free disk space
+      return;
+    } catch (e) {
+      console.error(`  upload attempt ${attempt} failed for ${file}`);
+    }
+  }
+  console.error(`  could not upload ${file}, keeping it in out/`);
+};
 
 const renderOne = async (id, base, ratio) => {
   const meta = {title, chapter, ratio};
@@ -44,6 +64,7 @@ const renderOne = async (id, base, ratio) => {
       }
     },
   });
+  uploadNow(file);
 };
 
 for (const ratio of ratios) {

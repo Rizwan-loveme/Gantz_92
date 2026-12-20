@@ -150,17 +150,22 @@ jobs:
       - name: Install headless Chrome
         run: npx remotion browser ensure
 
-      - name: Render
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ env.TITLE }}
+          CHAPTER: ${{ env.CHAPTER }}
+        run: |
+          gh release create "render-${{ github.run_number }}" \
+            --target "${{ github.ref_name }}" \
+            --title "$TITLE $CHAPTER (render #${{ github.run_number }})" \
+            --notes "Mode: $MODE · Ratio: $RATIO · Audio: $AUDIO"
+
+      - name: Render (each video is uploaded to the Release as soon as it is finished)
         run: node render.mjs "$MODE"
         env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: render-${{ github.run_number }}
           TITLE: ${{ env.TITLE }}
           CHAPTER: ${{ env.CHAPTER }}
           RATIO: ${{ env.RATIO }}
-
-      - name: Upload videos to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: render-${{ github.run_number }}
-          name: "${{ env.TITLE }} ${{ env.CHAPTER }} (render #${{ github.run_number }})"
-          body: "Mode: ${{ env.MODE }} · Ratio: ${{ env.RATIO }} · Audio: ${{ env.AUDIO }}"
-          files: out/*.mp4
