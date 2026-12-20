@@ -11,6 +11,21 @@ on:
           - full      # one video with all 48 scenes
           - scenes    # one mp4 per scene
           - both
+      title:
+        description: "Title (shown on every scene)"
+        type: string
+        default: "Gantz"
+      chapter:
+        description: "Chapter (leave empty to hide)"
+        type: string
+        default: ""
+      ratio:
+        description: "Video aspect ratio"
+        type: choice
+        default: "16:9"
+        options:
+          - "16:9"
+          - "9:16"
   push:
     branches: [main, master]
     paths-ignore:
@@ -58,6 +73,10 @@ jobs:
         run: npx remotion browser ensure
 
       - name: Render
+        env:
+          TITLE: ${{ github.event.inputs.title || 'Gantz' }}
+          CHAPTER: ${{ github.event.inputs.chapter || '' }}
+          RATIO: ${{ github.event.inputs.ratio || '16:9' }}
         run: node render.mjs "${{ github.event.inputs.mode || 'full' }}"
 
       - name: Upload videos

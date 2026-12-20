@@ -13,12 +13,10 @@ import {
 import {loadFont as loadBangers} from '@remotion/google-fonts/Bangers';
 import {loadFont as loadComic} from '@remotion/google-fonts/ComicNeue';
 import {
-  H,
   Motion,
   SceneDef,
   Sfx,
   TimedLine,
-  W,
   buildTimeline,
   sceneById,
 } from './data';
@@ -32,8 +30,12 @@ const TEXT_FONT = `${comic.fontFamily}, "Comic Sans MS", "Trebuchet MS", sans-se
 const COLORS = {M: '#4aa3ff', F: '#ff6fb1'} as const;
 const LABEL = {M: 'BOY', F: 'GIRL'} as const;
 
-const PANEL_MAX_W = 1200;
-const PANEL_MAX_H = 590;
+// 16:9 (1280x720) layout
+const LAND = {panelW: 1200, panelH: 590, panelTop: 20, capBottom: 22, capMaxW: 1120, capFont: 40};
+// 9:16 (720x1280) layout
+const PORT = {panelW: 660, panelH: 900, panelTop: 96, capBottom: 64, capMaxW: 660, capFont: 34};
+
+export type MetaProps = {title: string; chapter: string; ratio: '16:9' | '9:16'};
 
 const autoMotion = (s: SceneDef, tall: boolean): Motion => {
   if (s.motion) return s.motion;
@@ -111,7 +113,12 @@ const Wave: React.FC<{color: string; active: boolean}> = ({color, active}) => {
   );
 };
 
-const Caption: React.FC<{line: TimedLine}> = ({line}) => {
+const Caption: React.FC<{line: TimedLine; bottom: number; maxW: number; font: number}> = ({
+  line,
+  bottom,
+  maxW,
+  font,
+}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const local = frame - line.start;
@@ -130,7 +137,7 @@ const Caption: React.FC<{line: TimedLine}> = ({line}) => {
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 22,
+        bottom,
         display: 'flex',
         justifyContent: 'center',
         opacity: Math.min(1, sp) * exit,
@@ -139,7 +146,7 @@ const Caption: React.FC<{line: TimedLine}> = ({line}) => {
     >
       <div
         style={{
-          maxWidth: 1120,
+          maxWidth: maxW,
           display: 'flex',
           alignItems: 'center',
           gap: 18,
@@ -170,7 +177,7 @@ const Caption: React.FC<{line: TimedLine}> = ({line}) => {
           style={{
             fontFamily: TEXT_FONT,
             fontWeight: 700,
-            fontSize: 40,
+            fontSize: font,
             lineHeight: 1.2,
             fontStyle: think ? 'italic' : 'normal',
             color: '#fff',
@@ -193,13 +200,22 @@ const Caption: React.FC<{line: TimedLine}> = ({line}) => {
   );
 };
 
-export const SceneView: React.FC<{sceneId: string}> = ({sceneId}) => {
+export const SceneView: React.FC<{sceneId: string} & Partial<MetaProps>> = ({
+  sceneId,
+  title = 'Gantz',
+  chapter = '',
+}) => {
+  const {width: W, height: H} = useVideoConfig();
+  const portrait = H > W;
+  const L = portrait ? PORT : LAND;
+  const PANEL_MAX_W = L.panelW;
+  const PANEL_MAX_H = L.panelH;
   const s = sceneById[sceneId];
   const tl = buildTimeline(s);
   const frame = useCurrentFrame();
   const total = tl.total;
 
-  const tall = s.h / s.w > 1.45;
+  const tall = !portrait && s.h / s.w > 1.45;
   let bw: number;
   let bh: number;
   if (tall) {
@@ -316,7 +332,7 @@ export const SceneView: React.FC<{sceneId: string}> = ({sceneId}) => {
         style={{
           position: 'absolute',
           left: (W - bw) / 2,
-          top: 20 + (PANEL_MAX_H - bh) / 2,
+          top: L.panelTop + (PANEL_MAX_H - bh) / 2,
           width: bw,
           height: bh,
           transform: `translate(${shakeX}px, ${shakeY}px) scale(${intro})`,
@@ -366,42 +382,57 @@ export const SceneView: React.FC<{sceneId: string}> = ({sceneId}) => {
         </div>
       </div>
 
-      {/* page chip */}
+      {/* title / chapter chip */}
       <div
         style={{
           position: 'absolute',
           top: 18,
           left: 22,
-          fontFamily: SFX_FONT,
-          fontSize: 24,
-          letterSpacing: 2,
-          color: '#fff',
-          background: 'rgba(0,0,0,0.6)',
-          padding: '4px 14px',
-          borderRadius: 8,
-        }}
-      >
-        PAGE {String(s.page).padStart(2, '0')} · SCENE {String(s.scene).padStart(2, '0')}
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: 18,
           right: 22,
+          display: 'flex',
+          gap: 10,
+          alignItems: 'center',
           fontFamily: SFX_FONT,
-          fontSize: 24,
+          fontSize: portrait ? 28 : 24,
           letterSpacing: 2,
-          color: '#ffe45c',
-          background: 'rgba(0,0,0,0.6)',
-          padding: '4px 14px',
-          borderRadius: 8,
         }}
       >
-        ← RTL
+        {title.trim() !== '' && (
+          <div
+            style={{
+              color: '#fff',
+              background: 'rgba(0,0,0,0.6)',
+              padding: '4px 14px',
+              borderRadius: 8,
+            }}
+          >
+            {title}
+          </div>
+        )}
+        {chapter.trim() !== '' && (
+          <div
+            style={{
+              color: '#ffe45c',
+              background: 'rgba(0,0,0,0.6)',
+              padding: '4px 14px',
+              borderRadius: 8,
+            }}
+          >
+            {chapter}
+          </div>
+        )}
       </div>
 
       {/* captions */}
-      {activeLine && <Caption key={activeLine.idx} line={activeLine} />}
+      {activeLine && (
+        <Caption
+          key={activeLine.idx}
+          line={activeLine}
+          bottom={L.capBottom}
+          maxW={L.capMaxW}
+          font={L.capFont}
+        />
+      )}
 
       {/* audio */}
       {tl.lines.map(
@@ -416,7 +447,9 @@ export const SceneView: React.FC<{sceneId: string}> = ({sceneId}) => {
   );
 };
 
-export const SceneComp: React.FC<{sceneId: string}> = ({sceneId}) => (
-  <SceneView sceneId={sceneId} />
-);
+export const SceneComp: React.FC<{sceneId: string} & MetaProps> = ({
+  sceneId,
+  title,
+  chapter,
+}) => <SceneView sceneId={sceneId} title={title} chapter={chapter} />;
 
