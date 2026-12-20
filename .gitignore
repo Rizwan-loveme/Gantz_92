@@ -1,0 +1,5 @@
+node_modules
+out
+a_*.mp3
+*.wav
+.DS_Store

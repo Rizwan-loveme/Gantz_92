@@ -1,1 +1,62 @@
-# Gantz_92
+# Manga Scenes → 2D Animation (Remotion + TTS + GitHub Actions)
+
+৯টা পাতার ৪৮টা মাঙ্গা সিন থেকে 2D অ্যানিমেটেড ভিডিও। প্রতিটা সংলাপে ছেলে/মেয়ের আলাদা TTS ভয়েস।
+
+## ফাইল (সব এক লেভেলে, শুধু `.github` ছাড়া)
+
+| ফাইল | কাজ |
+|---|---|
+| `page01_scene01.png … page09_scene06.png` | মূল ৪৮টা সিন |
+| `dialogues.json` | সব সংলাপ, বক্তা (M/F), থট/সংলাপ, SFX, ইফেক্ট (এখানেই এডিট করুন) |
+| `data.ts` | টাইমলাইন হিসাব (সংলাপের দৈর্ঘ্য → সিনের দৈর্ঘ্য) |
+| `Scene.tsx` | সিনের অ্যানিমেশন: ক্যামেরা পান/জুম, SFX, ক্যাপশন, অডিও |
+| `Root.tsx` | `Full` কম্পোজিশন + প্রতিটা সিনের আলাদা কম্পোজিশন (`p01s01` … `p09s06`) |
+| `images.ts` | ছবির ইমপোর্ট ম্যাপ |
+| `gen_tts.py` | TTS বানায় → `a_*.mp3`, `timing.json`, `audio.ts` |
+| `render.mjs` | রেন্ডার স্ক্রিপ্ট (`full` / `scenes` / `both`) |
+| `.github/workflows/render.yml` | GitHub Action: TTS → typecheck → render → artifact |
+
+## TTS ভয়েস
+
+- ছেলে (M): `en-US-GuyNeural`
+- মেয়ে (F): `en-US-JennyNeural`
+- থট-বক্সের লাইন একটু ধীরে পড়া হয়।
+- `edge-tts` ফেল করলে `espeak-ng` ফলব্যাক (পুরুষ/মহিলা ভ্যারিয়েন্ট)।
+
+## GitHub Actions-এ রেন্ডার
+
+1. ZIP আনজিপ করে একটা রিপোতে push করুন (`main` ব্রাঞ্চ)।
+2. **Actions → Render Manga Animation → Run workflow** → `full`, `scenes` বা `both` বেছে নিন।
+3. শেষ হলে **Artifacts → manga-animation** থেকে MP4 নামান।
+   - `manga_full.mp4` → সব সিন একসাথে
+   - `scene_p01s01.mp4` … → প্রতিটা সিন আলাদা
+
+## লোকালি চালানো
+
+```bash
+npm install
+pip install edge-tts mutagen
+python3 gen_tts.py      # অডিও বানায় (না চালালে ভিডিও নীরব হবে)
+npm start               # Remotion Studio
+npm run render          # out/manga_full.mp4
+npm run render:scenes   # প্রতিটা সিন আলাদা
+```
+
+## সংলাপ/বক্তা ঠিক করা
+
+`dialogues.json`-এ প্রতিটা সিনের `lines` এডিট করুন:
+
+```json
+{"who": "M", "kind": "say", "text": "Okay."}
+```
+
+- `who`: `M` (ছেলে) বা `F` (মেয়ে)
+- `kind`: `say` (বাবল) বা `think` (চৌকো থট-বক্স)
+- `tts`: (ঐচ্ছিক) উচ্চারণ ঠিক করতে আলাদা টেক্সট
+- `sfx`: `BDMP`, `BUZZ`, `SLAM` ইত্যাদি টেক্সট ইফেক্ট
+- `fx`: `pulse` (হার্টবিট), `shake`, `buzz`, `flash`
+- `motion`: `zoomIn`, `zoomOut`, `panRTL`, `panLTR`, `panDown`, `panUp`
+
+পড়ার ক্রম ডান → বাম (RTL)।
+
+> কিছু থট-বক্সের বক্তা (ছেলে/মেয়ে) ছবি দেখে অনুমান করা, দরকারে `who` বদলান।

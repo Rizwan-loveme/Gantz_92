@@ -1,0 +1,1046 @@
+{
+ "scenes": [
+  {
+   "id": "p01s01",
+   "page": 1,
+   "scene": 1,
+   "image": "page01_scene01.png",
+   "w": 792,
+   "h": 585,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p01s02",
+   "page": 1,
+   "scene": 2,
+   "image": "page01_scene02.png",
+   "w": 294,
+   "h": 585,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Is she new? Her uniform's different."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "She's cute..."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p01s03",
+   "page": 1,
+   "scene": 3,
+   "image": "page01_scene03.png",
+   "w": 1098,
+   "h": 518,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Looks like there's a new kid at school."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Really?"
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Is it a boy or girl?"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p01s04",
+   "page": 1,
+   "scene": 4,
+   "image": "page01_scene04.png",
+   "w": 564,
+   "h": 561,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I bet it's a girl!"
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I've got a feeling!"
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Yeah, I kinda get that feeling, too."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "A girl!"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p01s05",
+   "page": 1,
+   "scene": 5,
+   "image": "page01_scene05.png",
+   "w": 522,
+   "h": 561,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I bet she's an F cup and really cute."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Sweet. I wonder where she's gonna sit."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s01",
+   "page": 2,
+   "scene": 1,
+   "image": "page02_scene01.png",
+   "w": 648,
+   "h": 415,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Crap."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s02",
+   "page": 2,
+   "scene": 2,
+   "image": "page02_scene02.png",
+   "w": 540,
+   "h": 415,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Looks like it's next to Kei."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s03",
+   "page": 2,
+   "scene": 3,
+   "image": "page02_scene03.png",
+   "w": 828,
+   "h": 704,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s04",
+   "page": 2,
+   "scene": 4,
+   "image": "page02_scene04.png",
+   "w": 360,
+   "h": 704,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Maybe it's a boy."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Yeah... a boy."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I kinda get that feeling."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s05",
+   "page": 2,
+   "scene": 5,
+   "image": "page02_scene05.png",
+   "w": 432,
+   "h": 544,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I really don't care..."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "...if it's a boy or girl."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p02s06",
+   "page": 2,
+   "scene": 6,
+   "image": "page02_scene06.png",
+   "w": 756,
+   "h": 544,
+   "lines": [],
+   "sfx": [
+    {
+     "text": "BDMP",
+     "x": 86,
+     "y": 30,
+     "size": 120,
+     "rot": 8,
+     "vertical": true
+    },
+    {
+     "text": "BDMP",
+     "x": 66,
+     "y": 50,
+     "size": 110,
+     "rot": 8,
+     "vertical": true,
+     "delay": 6
+    },
+    {
+     "text": "BDMP",
+     "x": 90,
+     "y": 76,
+     "size": 100,
+     "rot": 8,
+     "vertical": true,
+     "delay": 12
+    }
+   ],
+   "fx": [
+    "pulse"
+   ],
+   "minSec": 3.6
+  },
+  {
+   "id": "p03s01",
+   "page": 3,
+   "scene": 1,
+   "image": "page03_scene01.png",
+   "w": 1611,
+   "h": 1525,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "So tell us, Mr. Izumi, just how tall are you?"
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Daaaamn...",
+     "tts": "Daaamn..."
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Yeah, I gotta get me some of that."
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "He's really cute."
+    }
+   ],
+   "sfx": [
+    {
+     "text": "BUZZ",
+     "x": 9,
+     "y": 20,
+     "size": 90,
+     "rot": -12
+    },
+    {
+     "text": "BUZZ",
+     "x": 28,
+     "y": 28,
+     "size": 80,
+     "rot": -8,
+     "delay": 5
+    },
+    {
+     "text": "BUZZ",
+     "x": 44,
+     "y": 46,
+     "size": 80,
+     "rot": -10,
+     "delay": 10
+    },
+    {
+     "text": "BUZZ",
+     "x": 6,
+     "y": 88,
+     "size": 90,
+     "rot": -14,
+     "delay": 15
+    }
+   ],
+   "fx": [
+    "buzz"
+   ]
+  },
+  {
+   "id": "p03s02",
+   "page": 3,
+   "scene": 2,
+   "image": "page03_scene02.png",
+   "w": 650,
+   "h": 1059,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Six-three."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p03s03",
+   "page": 3,
+   "scene": 3,
+   "image": "page03_scene03.png",
+   "w": 671,
+   "h": 458,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "He's really cute."
+    }
+   ],
+   "sfx": [
+    {
+     "text": "BUZZ",
+     "x": 12,
+     "y": 24,
+     "size": 90,
+     "rot": -8
+    },
+    {
+     "text": "BUZZ",
+     "x": 36,
+     "y": 24,
+     "size": 90,
+     "rot": 5,
+     "delay": 5
+    },
+    {
+     "text": "BUZZ",
+     "x": 92,
+     "y": 62,
+     "size": 90,
+     "rot": -10,
+     "delay": 10
+    }
+   ],
+   "fx": [
+    "buzz"
+   ]
+  },
+  {
+   "id": "p04s01",
+   "page": 4,
+   "scene": 1,
+   "image": "page04_scene01.png",
+   "w": 498,
+   "h": 483,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Please sit next to Mr. Kurono."
+    },
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Damn. A boy."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p04s02",
+   "page": 4,
+   "scene": 2,
+   "image": "page04_scene02.png",
+   "w": 258,
+   "h": 483,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Mr. Kurono, please share your textbook."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p04s03",
+   "page": 4,
+   "scene": 3,
+   "image": "page04_scene03.png",
+   "w": 312,
+   "h": 483,
+   "lines": [],
+   "sfx": [
+    {
+     "text": "SKREEK",
+     "x": 13,
+     "y": 58,
+     "size": 80,
+     "rot": -78,
+     "vertical": true
+    }
+   ],
+   "fx": [
+    "shake"
+   ],
+   "minSec": 3.2
+  },
+  {
+   "id": "p04s04",
+   "page": 4,
+   "scene": 4,
+   "image": "page04_scene04.png",
+   "w": 576,
+   "h": 356,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p04s05",
+   "page": 4,
+   "scene": 5,
+   "image": "page04_scene05.png",
+   "w": 504,
+   "h": 356,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p04s06",
+   "page": 4,
+   "scene": 6,
+   "image": "page04_scene06.png",
+   "w": 1092,
+   "h": 824,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Holy crap. Look at him."
+    },
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "That's one good-lookin' dude."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p05s01",
+   "page": 5,
+   "scene": 1,
+   "image": "page05_scene01.png",
+   "w": 738,
+   "h": 475,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Mr. Kurono, please show Mr. Izumi around the school."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Huh?"
+    }
+   ],
+   "sfx": [
+    {
+     "text": "DING DONG DONG",
+     "x": 50,
+     "y": 13,
+     "size": 90,
+     "rot": -2
+    }
+   ],
+   "fx": []
+  },
+  {
+   "id": "p05s02",
+   "page": 5,
+   "scene": 2,
+   "image": "page05_scene02.png",
+   "w": 450,
+   "h": 475,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Okay."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p05s03",
+   "page": 5,
+   "scene": 3,
+   "image": "page05_scene03.png",
+   "w": 618,
+   "h": 449,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "He's so cute!"
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "This is the library."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p05s04",
+   "page": 5,
+   "scene": 4,
+   "image": "page05_scene04.png",
+   "w": 570,
+   "h": 449,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "He could be a model."
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "He's so cool."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p05s05",
+   "page": 5,
+   "scene": 5,
+   "image": "page05_scene05.png",
+   "w": 798,
+   "h": 739,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "This is really uncomfortable."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p05s06",
+   "page": 5,
+   "scene": 6,
+   "image": "page05_scene06.png",
+   "w": 390,
+   "h": 739,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Besides, I bet he's nothin' more than a pretty face."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p06s01",
+   "page": 6,
+   "scene": 1,
+   "image": "page06_scene01.png",
+   "w": 1696,
+   "h": 1511,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Kyaah!"
+    }
+   ],
+   "sfx": [
+    {
+     "text": "SLAM",
+     "x": 88,
+     "y": 48,
+     "size": 200,
+     "rot": 0,
+     "vertical": true
+    }
+   ],
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "minSec": 3.8
+  },
+  {
+   "id": "p06s02",
+   "page": 6,
+   "scene": 2,
+   "image": "page06_scene02.png",
+   "w": 438,
+   "h": 475,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Kyaah!"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p06s03",
+   "page": 6,
+   "scene": 3,
+   "image": "page06_scene03.png",
+   "w": 447,
+   "h": 498,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Izumi!"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p06s04",
+   "page": 6,
+   "scene": 4,
+   "image": "page06_scene04.png",
+   "w": 437,
+   "h": 1005,
+   "lines": [],
+   "sfx": [
+    {
+     "text": "DAZE",
+     "x": 60,
+     "y": 33,
+     "size": 56,
+     "rot": -8,
+     "vertical": true
+    }
+   ],
+   "fx": [],
+   "minSec": 3.4
+  },
+  {
+   "id": "p07s01",
+   "page": 7,
+   "scene": 1,
+   "image": "page07_scene01.png",
+   "w": 618,
+   "h": 381,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Do you, like, have a girlfriend, Izumi?"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p07s02",
+   "page": 7,
+   "scene": 2,
+   "image": "page07_scene02.png",
+   "w": 468,
+   "h": 381,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "If not, you know..."
+    },
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Crap!"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p07s03",
+   "page": 7,
+   "scene": 3,
+   "image": "page07_scene03.png",
+   "w": 702,
+   "h": 1299,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "This girl's, like, new to school. How about her?"
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Would you like to, you know, go out with her?"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p07s04",
+   "page": 7,
+   "scene": 4,
+   "image": "page07_scene04.png",
+   "w": 384,
+   "h": 645,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p07s05",
+   "page": 7,
+   "scene": 5,
+   "image": "page07_scene05.png",
+   "w": 384,
+   "h": 637,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "The girl from this morning..."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s01",
+   "page": 8,
+   "scene": 1,
+   "image": "page08_scene01.png",
+   "w": 462,
+   "h": 551,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s02",
+   "page": 8,
+   "scene": 2,
+   "image": "page08_scene02.png",
+   "w": 330,
+   "h": 551,
+   "lines": [],
+   "sfx": [
+    {
+     "text": "BDMP",
+     "x": 84,
+     "y": 56,
+     "size": 56,
+     "rot": 6,
+     "vertical": true
+    },
+    {
+     "text": "BDMP",
+     "x": 12,
+     "y": 86,
+     "size": 56,
+     "rot": 6,
+     "vertical": true,
+     "delay": 6
+    },
+    {
+     "text": "BDMP",
+     "x": 88,
+     "y": 90,
+     "size": 56,
+     "rot": 6,
+     "vertical": true,
+     "delay": 12
+    }
+   ],
+   "fx": [
+    "pulse"
+   ],
+   "minSec": 3.2
+  },
+  {
+   "id": "p08s03",
+   "page": 8,
+   "scene": 3,
+   "image": "page08_scene03.png",
+   "w": 360,
+   "h": 551,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "think",
+     "text": "Hey now, don't tell me you're gonna say no."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s04",
+   "page": 8,
+   "scene": 4,
+   "image": "page08_scene04.png",
+   "w": 420,
+   "h": 645,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s05",
+   "page": 8,
+   "scene": 5,
+   "image": "page08_scene05.png",
+   "w": 282,
+   "h": 645,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s06",
+   "page": 8,
+   "scene": 6,
+   "image": "page08_scene06.png",
+   "w": 450,
+   "h": 645,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Sure..."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p08s07",
+   "page": 8,
+   "scene": 7,
+   "image": "page08_scene07.png",
+   "w": 1176,
+   "h": 467,
+   "lines": [
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Cool!"
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Give him your number!"
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "Okay."
+    },
+    {
+     "who": "F",
+     "kind": "say",
+     "text": "You did it!"
+    },
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Sigh. That was a sure thing."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s01",
+   "page": 9,
+   "scene": 1,
+   "image": "page09_scene01.png",
+   "w": 450,
+   "h": 432,
+   "lines": [],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s02",
+   "page": 9,
+   "scene": 2,
+   "image": "page09_scene02.png",
+   "w": 636,
+   "h": 432,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Oh man..."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I'm so glad that's over..."
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Huh?"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s03",
+   "page": 9,
+   "scene": 3,
+   "image": "page09_scene03.png",
+   "w": 498,
+   "h": 416,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I... don't do well with girls."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s04",
+   "page": 9,
+   "scene": 4,
+   "image": "page09_scene04.png",
+   "w": 252,
+   "h": 416,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "Huh?"
+    },
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "What do you mean?"
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s05",
+   "page": 9,
+   "scene": 5,
+   "image": "page09_scene05.png",
+   "w": 324,
+   "h": 416,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "say",
+     "text": "I used to go to an all-boys school. And I have nothing but brothers."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  },
+  {
+   "id": "p09s06",
+   "page": 9,
+   "scene": 6,
+   "image": "page09_scene06.png",
+   "w": 1098,
+   "h": 815,
+   "lines": [
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "Now that I think about it, it's weird..."
+    },
+    {
+     "who": "M",
+     "kind": "think",
+     "text": "...how he's so much like Kato."
+    }
+   ],
+   "sfx": [],
+   "fx": []
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "manga-scenes-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manga scenes 2D animation with Remotion, male/female TTS and GitHub Actions render",
+  "scripts": {
+    "start": "remotion studio index.ts",
+    "tts": "python3 gen_tts.py",
+    "render": "node render.mjs full",
+    "render:scenes": "node render.mjs scenes",
+    "render:all": "node render.mjs both",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
