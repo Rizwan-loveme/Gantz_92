@@ -1,5 +1,6 @@
 import React from 'react';
-import {Composition, Series} from 'remotion';
+import {Audio, Composition, Series, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import bgm from './bgm.mp3';
 import {FPS, fullFrames, sceneFrames, scenes} from './data';
 import {MetaProps, SceneComp, SceneView} from './Scene';
 
@@ -8,14 +9,34 @@ const dims = (ratio: MetaProps['ratio']) =>
 
 const defaults: MetaProps = {title: 'Gantz', chapter: '', ratio: '16:9'};
 
+const BGM_VOLUME = 0.15; // light background music
+const BGM_FADE = 30; // frames
+
+// bgm.mp3 (first 16s of the song) loops until the whole video ends
+const Bgm: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  // fade is computed from the outer frame so it is not repeated on every loop
+  const fade = interpolate(
+    frame,
+    [0, BGM_FADE, durationInFrames - BGM_FADE, durationInFrames],
+    [0, 1, 1, 0],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+  );
+  return <Audio src={bgm} loop volume={BGM_VOLUME * fade} />;
+};
+
 const Full: React.FC<MetaProps> = ({title, chapter}) => (
-  <Series>
+  <>
+    <Bgm />
+    <Series>
     {scenes.map((s) => (
       <Series.Sequence key={s.id} durationInFrames={sceneFrames(s)}>
         <SceneView sceneId={s.id} title={title} chapter={chapter} />
       </Series.Sequence>
     ))}
-  </Series>
+    </Series>
+  </>
 );
 
 export const Root: React.FC = () => (
