@@ -3,14 +3,6 @@ name: Render Manga Animation
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "What to render"
-        type: choice
-        default: full
-        options:
-          - full      # one video with all 48 scenes
-          - scenes    # one mp4 per scene
-          - both
       title:
         description: "Title (shown on every scene)"
         type: string
@@ -19,17 +11,18 @@ on:
         description: "Chapter (leave empty to hide)"
         type: string
         default: ""
-      ratio:
-        description: "Video aspect ratio"
-        type: choice
-        default: "16:9"
-        options:
-          - "16:9"
-          - "9:16"
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "README.md"
+
+permissions:
+  contents: write   # needed to create the GitHub Release
+
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -67,16 +60,17 @@ jobs:
       - name: Install headless Chrome
         run: npx remotion browser ensure
 
-      - name: Render
+      - name: Render (full + every scene, both 16:9 and 9:16)
         env:
           TITLE: ${{ github.event.inputs.title || 'Gantz' }}
           CHAPTER: ${{ github.event.inputs.chapter || '' }}
-          RATIO: ${{ github.event.inputs.ratio || '16:9' }}
-        run: node render.mjs "${{ github.event.inputs.mode || 'full' }}"
+          RATIO: both
+        run: node render.mjs both
 
-      - name: Upload videos
-        uses: actions/upload-artifact@v4
+      - name: Upload videos to Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: manga-animation
-          path: out/*.mp4
-          retention-days: 30
+          tag_name: render-${{ github.run_number }}
+          name: "${{ github.event.inputs.title || 'Gantz' }} ${{ github.event.inputs.chapter }} (render #${{ github.run_number }})"
+          body: "Full video + every scene, in 16:9 and 9:16."
+          files: out/*.mp4
