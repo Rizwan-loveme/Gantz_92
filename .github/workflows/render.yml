@@ -4,27 +4,37 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "What to render"
+        description: "What to render (last = আগের বার যেটা ছিল)"
         type: choice
-        default: both
+        default: last
         options:
-          - both      # full video + one mp4 per scene
-          - full      # one video with all 48 scenes
-          - scenes    # one mp4 per scene
+          - last        # আগের সেভ করা মান (প্রথমবার: both)
+          - both        # full video + one mp4 per scene
+          - full        # one video with all 48 scenes
+          - scenes      # one mp4 per scene
       ratio:
-        description: "Video aspect ratio"
+        description: "Video aspect ratio (last = আগের বার যেটা ছিল)"
         type: choice
-        default: both
+        default: last
         options:
-          - both      # 16:9 and 9:16
+          - last        # আগের সেভ করা মান (প্রথমবার: both)
+          - both        # 16:9 and 9:16
           - "16:9"
           - "9:16"
+      audio:
+        description: "Dialogue audio (TTS)"
+        type: choice
+        default: saved
+        options:
+          - saved       # Audio আছে: repo-তে সেভ করা audio ব্যবহার, না থাকলে/সংলাপ বদলালে generate + commit
+          - regenerate  # নতুন করে generate করে commit করবে
+          - none        # Audio নাই: সংলাপের অডিও ছাড়া (bgm থাকবে)
       title:
-        description: "Title (shown on every scene)"
+        description: "Title (ফাঁকা = আগের সেভ করা মান, প্রথমবার: Gantz)"
         type: string
-        default: "Gantz"
+        default: ""
       chapter:
-        description: "Chapter (leave empty to hide)"
+        description: "Chapter (ফাঁকা = আগের মান, - দিলে মুছে যাবে)"
         type: string
         default: ""
 
@@ -58,10 +68,78 @@ jobs:
             libcups2 libpango-1.0-0 libcairo2
           sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
 
+      - name: Resolve settings (remembered in settings.json)
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_RATIO: ${{ github.event.inputs.ratio }}
+          IN_AUDIO: ${{ github.event.inputs.audio }}
+          IN_TITLE: ${{ github.event.inputs.title }}
+          IN_CHAPTER: ${{ github.event.inputs.chapter }}
+        run: |
+          [ -f settings.json ] || echo '{}' > settings.json
+          saved() { jq -r --arg k "$1" '.[$k] // empty' settings.json; }
+          clean() { printf '%s' "$1" | tr -d '\r\n'; }
+
+          MODE="$IN_MODE";   { [ -z "$MODE" ]  || [ "$MODE"  = last ]; } && MODE="$(saved mode)";   [ -z "$MODE" ]  && MODE=both
+          RATIO="$IN_RATIO"; { [ -z "$RATIO" ] || [ "$RATIO" = last ]; } && RATIO="$(saved ratio)"; [ -z "$RATIO" ] && RATIO=both
+          TITLE="$(clean "$IN_TITLE")";     [ -z "$TITLE" ] && TITLE="$(saved title)"; [ -z "$TITLE" ] && TITLE=Gantz
+          CHAPTER="$(clean "$IN_CHAPTER")"
+          if [ "$CHAPTER" = "-" ]; then CHAPTER=""; elif [ -z "$CHAPTER" ]; then CHAPTER="$(saved chapter)"; fi
+          AUDIO="${IN_AUDIO:-saved}"
+
+          jq -n --arg title "$TITLE" --arg chapter "$CHAPTER" --arg mode "$MODE" --arg ratio "$RATIO" \
+            '{title:$title, chapter:$chapter, mode:$mode, ratio:$ratio}' > settings.json
+          cat settings.json
+
+          HASH="$(cat dialogues.json gen_tts.py | sha256sum | cut -d' ' -f1)"
+          NEED_GEN=false
+          if [ "$AUDIO" = regenerate ]; then
+            NEED_GEN=true
+          elif [ "$AUDIO" = saved ]; then
+            if ! { [ -f tts.hash ] && [ "$(cat tts.hash)" = "$HASH" ] && ls a_*.mp3 >/dev/null 2>&1; }; then
+              NEED_GEN=true
+            fi
+          fi
+          echo "Audio: $AUDIO (generate: $NEED_GEN)"
+
+          {
+            echo "MODE=$MODE"
+            echo "RATIO=$RATIO"
+            echo "TITLE=$TITLE"
+            echo "CHAPTER=$CHAPTER"
+            echo "AUDIO=$AUDIO"
+            echo "NEED_GEN=$NEED_GEN"
+            echo "TTS_HASH=$HASH"
+          } >> "$GITHUB_ENV"
+
       - name: Generate TTS (male + female voices)
+        if: ${{ env.NEED_GEN == 'true' }}
         run: |
           pip install edge-tts mutagen
+          rm -f a_*.mp3
           python gen_tts.py
+          echo "$TTS_HASH" > tts.hash
+
+      - name: Commit audio + settings to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git add -f settings.json
+          [ -f tts.hash ] && git add -f tts.hash
+          ls a_*.mp3 >/dev/null 2>&1 && git add -f a_*.mp3 timing.json audio.ts
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "chore: save audio + settings [skip ci]"
+            git push
+          fi
+
+      - name: No audio (silent dialogues)
+        if: ${{ env.AUDIO == 'none' }}
+        run: |
+          echo '{}' > timing.json
+          printf 'export const audio: Record<string, string> = {};\n' > audio.ts
 
       - name: Install npm packages
         run: npm install --no-audit --no-fund
@@ -73,16 +151,16 @@ jobs:
         run: npx remotion browser ensure
 
       - name: Render
+        run: node render.mjs "$MODE"
         env:
-          TITLE: ${{ github.event.inputs.title || 'Gantz' }}
-          CHAPTER: ${{ github.event.inputs.chapter || '' }}
-          RATIO: ${{ github.event.inputs.ratio || 'both' }}
-        run: node render.mjs "${{ github.event.inputs.mode || 'both' }}"
+          TITLE: ${{ env.TITLE }}
+          CHAPTER: ${{ env.CHAPTER }}
+          RATIO: ${{ env.RATIO }}
 
       - name: Upload videos to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: render-${{ github.run_number }}
-          name: "${{ github.event.inputs.title || 'Gantz' }} ${{ github.event.inputs.chapter }} (render #${{ github.run_number }})"
-          body: "Mode: ${{ github.event.inputs.mode || 'both' }} · Ratio: ${{ github.event.inputs.ratio || 'both' }}"
+          name: "${{ env.TITLE }} ${{ env.CHAPTER }} (render #${{ github.run_number }})"
+          body: "Mode: ${{ env.MODE }} · Ratio: ${{ env.RATIO }} · Audio: ${{ env.AUDIO }}"
           files: out/*.mp4
