@@ -18,8 +18,8 @@
 
 ## TTS ভয়েস
 
-- ছেলে (M): `en-US-GuyNeural`
-- মেয়ে (F): `en-US-JennyNeural`
+- ডিফল্ট: ছেলে (M) `en-US-GuyNeural`, মেয়ে (F) `en-US-JennyNeural`
+- ক্যারেক্টার অনুযায়ী আলাদা ভয়েস (`characters` ম্যাপ): Kurono=Guy, Izumi=Christopher, Boy A=Eric, Boy B=Roger, Teacher=Michelle, Girl A=Jenny, Girl B=Aria, Girl C=Emma, New girl=Ava
 - থট-বক্সের লাইন একটু ধীরে পড়া হয়।
 - `edge-tts` ফেল করলে `espeak-ng` ফলব্যাক (পুরুষ/মহিলা ভ্যারিয়েন্ট)।
 
@@ -50,7 +50,8 @@ npm run render:scenes   # প্রতিটা সিন আলাদা
 {"who": "M", "kind": "say", "text": "Okay."}
 ```
 
-- `who`: `M` (ছেলে) বা `F` (মেয়ে)
+- `who`: `M` (ছেলে) বা `F` (মেয়ে) — ক্যাপশনের রং/লেবেল ঠিক করে
+- `char`: ক্যারেক্টারের আইডি (`kurono`, `izumi`, `boyA`, `teacher`, `girlA` …)। প্রতিটা ক্যারেক্টারের নিজের ফিক্সড ভয়েস `dialogues.json`-এর `characters`-এ আছে, তাই একই ক্যারেক্টারের ভয়েস সবসময় একই থাকে। `char` না দিলে `who` অনুযায়ী ডিফল্ট ভয়েস। ভুল ক্যারেক্টার হলে শুধু `char` বদলান (নতুন ক্যারেক্টার চাইলে `characters`-এ `name`, `who`, `voice`, `espeak` দিয়ে যোগ করুন)
 - `kind`: `say` (বাবল) বা `think` (চৌকো থট-বক্স)
 - `tts`: (ঐচ্ছিক) উচ্চারণ ঠিক করতে আলাদা টেক্সট
 - `sfx`: `BDMP`, `BUZZ`, `SLAM` ইত্যাদি টেক্সট ইফেক্ট

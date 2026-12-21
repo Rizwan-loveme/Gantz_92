@@ -1,4 +1,60 @@
 {
+ "characters": {
+  "kurono": {
+   "name": "Kurono",
+   "who": "M",
+   "voice": "en-US-GuyNeural",
+   "espeak": "en-us+m3"
+  },
+  "izumi": {
+   "name": "Izumi",
+   "who": "M",
+   "voice": "en-US-ChristopherNeural",
+   "espeak": "en-us+m2"
+  },
+  "boyA": {
+   "name": "Boy A",
+   "who": "M",
+   "voice": "en-US-EricNeural",
+   "espeak": "en-us+m4"
+  },
+  "boyB": {
+   "name": "Boy B",
+   "who": "M",
+   "voice": "en-US-RogerNeural",
+   "espeak": "en-us+m6"
+  },
+  "teacher": {
+   "name": "Teacher",
+   "who": "F",
+   "voice": "en-US-MichelleNeural",
+   "espeak": "en-us+f2"
+  },
+  "girlA": {
+   "name": "Girl A",
+   "who": "F",
+   "voice": "en-US-JennyNeural",
+   "espeak": "en-us+f3"
+  },
+  "girlB": {
+   "name": "Girl B",
+   "who": "F",
+   "voice": "en-US-AriaNeural",
+   "espeak": "en-us+f4"
+  },
+  "girlC": {
+   "name": "Girl C",
+   "who": "F",
+   "voice": "en-US-EmmaNeural",
+   "espeak": "en-us+f5"
+  },
+  "newgirl": {
+   "name": "New girl",
+   "who": "F",
+   "voice": "en-US-AvaNeural",
+   "espeak": "en-us+f1"
+  }
+ },
  "scenes": [
   {
    "id": "p01s01",
@@ -21,11 +77,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Is she new? Her uniform's different."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "She's cute..."
     }
@@ -43,16 +101,19 @@
    "lines": [
     {
      "who": "M",
+     "char": "boyA",
      "kind": "say",
      "text": "Looks like there's a new kid at school."
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "Really?"
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "Is it a boy or girl?"
     }
@@ -70,21 +131,25 @@
    "lines": [
     {
      "who": "M",
+     "char": "boyA",
      "kind": "say",
      "text": "I bet it's a girl!"
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "I've got a feeling!"
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Yeah, I kinda get that feeling, too."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "A girl!"
     }
@@ -102,11 +167,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "boyA",
      "kind": "say",
      "text": "I bet she's an F cup and really cute."
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "Sweet. I wonder where she's gonna sit."
     }
@@ -124,6 +191,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Crap."
     }
@@ -141,6 +209,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "boyA",
      "kind": "say",
      "text": "Looks like it's next to Kei."
     }
@@ -169,16 +238,19 @@
    "lines": [
     {
      "who": "M",
+     "char": "boyA",
      "kind": "say",
      "text": "Maybe it's a boy."
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "Yeah... a boy."
     },
     {
      "who": "M",
+     "char": "boyB",
      "kind": "say",
      "text": "I kinda get that feeling."
     }
@@ -196,11 +268,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "I really don't care..."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "...if it's a boy or girl."
     }
@@ -259,22 +333,26 @@
    "lines": [
     {
      "who": "F",
+     "char": "teacher",
      "kind": "say",
      "text": "So tell us, Mr. Izumi, just how tall are you?"
     },
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Daaaamn...",
      "tts": "Daaamn..."
     },
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Yeah, I gotta get me some of that."
     },
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "He's really cute."
     }
@@ -326,6 +404,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "Six-three."
     }
@@ -343,6 +422,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "He's really cute."
     }
@@ -386,11 +466,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "teacher",
      "kind": "say",
      "text": "Please sit next to Mr. Kurono."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "Damn. A boy."
     }
@@ -408,6 +490,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "teacher",
      "kind": "say",
      "text": "Mr. Kurono, please share your textbook."
     }
@@ -470,11 +553,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "Holy crap. Look at him."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "That's one good-lookin' dude."
     }
@@ -492,11 +577,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "teacher",
      "kind": "say",
      "text": "Mr. Kurono, please show Mr. Izumi around the school."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Huh?"
     }
@@ -522,6 +609,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "Okay."
     }
@@ -539,11 +627,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "He's so cute!"
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "This is the library."
     }
@@ -561,11 +651,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "He could be a model."
     },
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "He's so cool."
     }
@@ -583,6 +675,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "This is really uncomfortable."
     }
@@ -600,6 +693,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "Besides, I bet he's nothin' more than a pretty face."
     }
@@ -617,6 +711,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Kyaah!"
     }
@@ -647,6 +742,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "Kyaah!"
     }
@@ -664,6 +760,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlC",
      "kind": "say",
      "text": "Izumi!"
     }
@@ -702,6 +799,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Do you, like, have a girlfriend, Izumi?"
     }
@@ -719,11 +817,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "If not, you know..."
     },
     {
      "who": "M",
+     "char": "izumi",
      "kind": "think",
      "text": "Crap!"
     }
@@ -741,11 +841,13 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "This girl's, like, new to school. How about her?"
     },
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Would you like to, you know, go out with her?"
     }
@@ -774,6 +876,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "think",
      "text": "The girl from this morning..."
     }
@@ -843,6 +946,7 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlA",
      "kind": "think",
      "text": "Hey now, don't tell me you're gonna say no."
     }
@@ -882,6 +986,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "Sure..."
     }
@@ -899,26 +1004,31 @@
    "lines": [
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "Cool!"
     },
     {
      "who": "F",
+     "char": "girlA",
      "kind": "say",
      "text": "Give him your number!"
     },
     {
      "who": "F",
+     "char": "newgirl",
      "kind": "say",
      "text": "Okay."
     },
     {
      "who": "F",
+     "char": "girlB",
      "kind": "say",
      "text": "You did it!"
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "Sigh. That was a sure thing."
     }
@@ -947,16 +1057,19 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "Oh man..."
     },
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "I'm so glad that's over..."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Huh?"
     }
@@ -974,6 +1087,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "I... don't do well with girls."
     }
@@ -991,11 +1105,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "Huh?"
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "say",
      "text": "What do you mean?"
     }
@@ -1013,6 +1129,7 @@
    "lines": [
     {
      "who": "M",
+     "char": "izumi",
      "kind": "say",
      "text": "I used to go to an all-boys school. And I have nothing but brothers."
     }
@@ -1030,11 +1147,13 @@
    "lines": [
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "Now that I think about it, it's weird..."
     },
     {
      "who": "M",
+     "char": "kurono",
      "kind": "think",
      "text": "...how he's so much like Kato."
     }

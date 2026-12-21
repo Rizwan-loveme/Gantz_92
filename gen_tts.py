@@ -6,8 +6,12 @@ Outputs (all flat, in the repo root):
   timing.json                 {"p01s02_0": seconds, ...}
   audio.ts                    import map used by Remotion
 
-Voices: edge-tts (Microsoft neural). If edge-tts fails after retries,
-falls back to espeak-ng (male/female variants) so the render never breaks.
+Voices: edge-tts (Microsoft neural). Every character listed in the top-level
+"characters" map of dialogues.json has its own fixed voice, and each line picks
+its voice through its "char" field, so the same character always sounds the same.
+Lines without "char" use the default male/female voice (by "who").
+If a character voice fails after retries it falls back to the default voice of
+its gender, then to espeak-ng, so the render never breaks.
 """
 import asyncio
 import json
@@ -40,38 +44,44 @@ def duration(path: str) -> float:
     return float(out.strip())
 
 
-async def edge_line(text: str, who: str, kind: str, out: str) -> None:
+async def edge_line(text: str, voice: str, kind: str, out: str) -> None:
     import edge_tts
 
-    com = edge_tts.Communicate(text, VOICES[who], rate=RATE[kind], pitch=PITCH[kind])
+    com = edge_tts.Communicate(text, voice, rate=RATE[kind], pitch=PITCH[kind])
     await com.save(out)
 
 
-def espeak_line(text: str, who: str, out: str) -> None:
+def espeak_line(text: str, variant: str, out: str) -> None:
     wav = out.replace(".mp3", ".wav")
-    subprocess.check_call(["espeak-ng", "-v", ESPEAK[who], "-s", "150", "-w", wav, text])
+    subprocess.check_call(["espeak-ng", "-v", variant, "-s", "150", "-w", wav, text])
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, out])
     os.remove(wav)
 
 
-async def make(text: str, who: str, kind: str, out: str) -> str:
-    for attempt in range(1, 4):
-        try:
-            await edge_line(text, who, kind, out)
-            if os.path.getsize(out) > 800:
-                return "edge-tts"
-        except Exception as e:  # noqa: BLE001
-            print(f"  edge-tts attempt {attempt} failed: {e}", file=sys.stderr)
-        await asyncio.sleep(2 * attempt)
+async def make(text: str, who: str, kind: str, out: str,
+               voice: str | None = None, variant: str | None = None) -> str:
+    voices = [voice or VOICES[who]]
+    if voices[0] != VOICES[who]:
+        voices.append(VOICES[who])  # fallback: default voice of the same gender
+    for v in voices:
+        for attempt in range(1, 4):
+            try:
+                await edge_line(text, v, kind, out)
+                if os.path.getsize(out) > 800:
+                    return f"edge-tts:{v.split('-')[-1].replace('Neural', '')}"
+            except Exception as e:  # noqa: BLE001
+                print(f"  edge-tts {v} attempt {attempt} failed: {e}", file=sys.stderr)
+            await asyncio.sleep(2 * attempt)
     if shutil.which("espeak-ng") and shutil.which("ffmpeg"):
         print("  -> falling back to espeak-ng", file=sys.stderr)
-        espeak_line(text, who, out)
+        espeak_line(text, variant or ESPEAK[who], out)
         return "espeak-ng"
     raise RuntimeError(f"TTS failed for: {text}")
 
 
 async def main() -> None:
     data = json.load(open("dialogues.json", encoding="utf-8"))
+    characters = data.get("characters", {})
     timing: dict[str, float] = {}
     audio_map: dict[str, str] = {}
     for s in data["scenes"]:
@@ -79,10 +89,14 @@ async def main() -> None:
             key = f'{s["id"]}_{i}'
             out = f"a_{key}.mp3"
             text = line.get("tts") or line["text"]
-            engine = await make(text, line["who"], line["kind"], out)
+            ch = characters.get(line.get("char", ""), {})
+            who = ch.get("who") or line["who"]
+            engine = await make(text, who, line["kind"], out,
+                                voice=ch.get("voice"), variant=ch.get("espeak"))
             timing[key] = round(duration(out), 3)
             audio_map[key] = out
-            print(f'{key:10s} {line["who"]} {engine:10s} {timing[key]:5.2f}s  {text}')
+            tag = line.get("char") or who
+            print(f'{key:10s} {tag:8s} {engine:22s} {timing[key]:5.2f}s  {text}')
     with open("timing.json", "w") as fh:
         json.dump(timing, fh, indent=1)
     with open("audio.ts", "w") as fh:
